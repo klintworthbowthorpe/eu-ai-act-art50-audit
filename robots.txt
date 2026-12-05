@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://klintworthbowthorpe.github.io/eu-ai-act-art50-audit/sitemap.xml
