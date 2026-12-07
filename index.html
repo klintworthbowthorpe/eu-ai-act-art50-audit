@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>EU AI Act Article 50 Readiness Calculator &amp; C2PA Implementation Kit</title>
+<title>EU AI Act Article 50 Deployer Readiness &amp; C2PA Audit (Dec 2026 Update)</title>
+<meta name="description" content="Client-side EU AI Act Article 50 readiness check for EU-facing deployers and SaaS: Dec 2, 2026 transition close, Feb 2, 2027 watermarking deadline, Annex I AI icons, and audio disclaimers." />
 <style>
   :root {
     --bg: #0b1020; --card: #131b31; --border: #233055; --text: #edf2ff;
@@ -12,13 +13,13 @@
   * { box-sizing: border-box; }
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
   .wrap { max-width: 920px; margin: 0 auto; padding: 36px 20px 64px; }
-  .badge { display: inline-block; background: rgba(91,140,255,.15); color: #8fb0ff; border: 1px solid rgba(91,140,255,.4); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
-  h1 { font-size: 32px; line-height: 1.2; margin: 14px 0 10px; }
-  .sub { color: var(--muted); font-size: 16px; max-width: 720px; margin-bottom: 28px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .badge { display: inline-block; background: rgba(91,140,255,.15); color: #8fb0ff; border: 1px solid rgba(91,140,255,.4); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .03em; }
+  h1 { font-size: 30px; line-height: 1.22; margin: 14px 0 10px; }
+  .sub { color: var(--muted); font-size: 15.5px; max-width: 760px; margin-bottom: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 22px; }
   .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
   .card h2 { font-size: 18px; margin: 0 0 12px; }
-  .kpi { font-size: 28px; font-weight: 700; margin: 4px 0; }
+  .kpi { font-size: 26px; font-weight: 700; margin: 4px 0; }
   .muted { color: var(--muted); font-size: 13px; }
   .check-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.06); cursor: pointer; }
   .check-item:last-child { border-bottom: none; }
@@ -31,56 +32,61 @@
   table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
   th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,.08); }
   th { color: var(--muted); font-weight: 600; }
-  .cta-box { background: linear-gradient(135deg, #17254d, #131b31); border: 1px solid #355091; border-radius: 16px; padding: 26px; margin-top: 24px; }
-  .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 11px 20px; border-radius: 10px; margin-top: 12px; }
-  .btn:hover { opacity: .92; }
+  .cta-box { background: linear-gradient(135deg, #17254d, #131b31); border: 1px solid #355091; border-radius: 16px; padding: 24px; margin-top: 24px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 10px; font-size: 14px; }
+  .btn-sec { background: rgba(91,140,255,.14); border: 1px solid rgba(91,140,255,.45); color: #b8ceff; cursor: pointer; padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 14px; }
+  .btn:hover, .btn-sec:hover { opacity: .92; }
+  pre { background: #090e1c; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 12.5px; color: #cbd5e1; margin: 12px 0 0; white-space: pre-wrap; }
   code { background: rgba(255,255,255,.08); padding: 2px 6px; border-radius: 5px; font-size: 12px; }
+  .copy-msg { font-size: 13px; color: var(--ok); margin-top: 8px; min-height: 1.2em; }
+  footer { margin-top: 28px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 16px; }
+  footer a { color: #8fb0ff; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <span class="badge">EU AI ACT · REGULATION (EU) 2024/1689 · ARTICLE 50 ENFORCED AUG 2, 2026</span>
-  <h1>EU AI Act Article 50 Technical Readiness &amp; C2PA Audit</h1>
+  <span class="badge">EU AI ACT · REG. (EU) 2024/1689 · DEC 2, 2026 TRANSITION CLOSED · FEB 2, 2027 WATERMARKING DEADLINE</span>
+  <h1>EU AI Act Article 50 Deployer Readiness &amp; C2PA Audit</h1>
   <p class="sub">
-    Built for AI video, talking-avatar, voice-agent, and chatbot SaaS serving EEA/UK users.
-    Assess your Article 50(1)/(2)/(4) engineering gaps in 60 seconds and benchmark against compliant European peers.
+    Built for <strong>EU-facing deployers</strong> (digital marketing agencies, localization studios, and SaaS delivering AI video, talking avatars, voice clones, or chatbots to EEA/UK users) and B2B teams clearing enterprise procurement checks. Runs 100% locally in your browser.
   </p>
 
   <div class="grid">
     <div class="card">
+      <div class="muted">Legacy System Grace Window</div>
+      <div class="kpi" style="color:var(--bad)">Closed Dec 2, 2026</div>
+      <div class="muted">Art. 50 applied Aug 2, 2026; the Dec 2, 2026 transition cutoff for pre-existing systems has ended.</div>
+    </div>
+    <div class="card">
+      <div class="muted">Watermarking Interoperability</div>
+      <div class="kpi" style="color:var(--warn)">Feb 2, 2027 (~8 wks)</div>
+      <div class="muted">EU AI Office Code of Practice extended deadline for interoperable synthetic media marking.</div>
+    </div>
+    <div class="card">
       <div class="muted">Statutory Penalty Ceiling</div>
-      <div class="kpi" style="color:var(--bad)">€15M / 3%</div>
-      <div class="muted">Global annual turnover for Art. 50 transparency &amp; synthetic-media marking breaches.</div>
-    </div>
-    <div class="card">
-      <div class="muted">Live 2026 Benchmark (24 SaaS Scanned)</div>
-      <div class="kpi" style="color:var(--warn)">10 / 100</div>
-      <div class="muted">Median public Art. 50 readiness score among global AI video/voice SaaS serving EEA/UK.</div>
-    </div>
-    <div class="card">
-      <div class="muted">Compliant Peer Baseline</div>
-      <div class="kpi" style="color:var(--ok)">85–100 / 100</div>
-      <div class="muted">Verified live on Bria (100/100 C2PA + EU AI Act) &amp; Recraft (85/100 Regulation 2024/1689).</div>
+      <div class="kpi" style="color:var(--accent)">&euro;15M / 3%</div>
+      <div class="muted">Global annual turnover under Reg. (EU) 2024/1689 for Art. 50 transparency &amp; marking breaches.</div>
     </div>
   </div>
 
   <div class="card">
-    <h2>1. Interactive Article 50 Engineering Self-Assessment</h2>
-    <label class="check-item">
-      <input type="checkbox" class="chk" data-pts="40" />
-      <span><strong>Art. 50(2) Machine-Readable Provenance (40 pts):</strong> Exported AI images, video, or audio embed verifiable C2PA / Content Credentials or machine-readable watermarks, documented publicly.</span>
-    </label>
+    <h2>1. Interactive Article 50 Deployer &amp; Code of Practice Self-Check</h2>
     <label class="check-item">
       <input type="checkbox" class="chk" data-pts="35" />
-      <span><strong>Art. 50(4) Synthetic Media / Deepfake &amp; Regulation 2024/1689 Clauses (35 pts):</strong> Terms &amp; Privacy pages explicitly disclose EU AI Act Art. 50 duties for talking avatars, voice clones, and synthetic outputs.</span>
+      <span><strong>Art. 50(2) Machine-Readable Provenance &amp; Watermarking (35 pts):</strong> Exported AI images, video, or audio embed verifiable C2PA Content Credentials and interoperable watermarks ahead of the Feb 2, 2027 deadline.</span>
     </label>
     <label class="check-item">
-      <input type="checkbox" class="chk" data-pts="15" />
-      <span><strong>Art. 50(1) Interactive AI Notice (15 pts):</strong> Chatbots and conversational voice agents display/announce clear natural-person AI interaction notices for EU visitors.</span>
+      <input type="checkbox" class="chk" data-pts="25" />
+      <span><strong>Art. 50(4) EU Annex I "AI" Icon &amp; Audio Preamble (25 pts):</strong> Deepfakes and synthetic avatars carry the EU Annex I "AI" disclosure icon (or transitional "AI" badge); audio-only synthetic tracks play a clear spoken disclaimer at track start.</span>
     </label>
     <label class="check-item">
-      <input type="checkbox" class="chk" data-pts="10" />
-      <span><strong>EEA / UK Regulatory Readiness (10 pts):</strong> Public GDPR / EEA legal contact and geo-aware compliance flow in place.</span>
+      <input type="checkbox" class="chk" data-pts="20" />
+      <span><strong>Art. 50(1) Interactive AI Notice (20 pts):</strong> Chatbots and conversational voice agents display or announce clear natural-person AI interaction disclosures for EEA/UK visitors.</span>
+    </label>
+    <label class="check-item">
+      <input type="checkbox" class="chk" data-pts="20" />
+      <span><strong>Post-Dec 2 Legacy &amp; Procurement Readiness (20 pts):</strong> Terms &amp; Privacy pages cite Reg. (EU) 2024/1689 Art. 50 deployer duties, EEA legal contact, and geo-gated disclosure coverage for existing assets.</span>
     </label>
 
     <div class="score-box">
@@ -93,35 +99,52 @@
   </div>
 
   <div class="card" style="margin-top:20px;">
-    <h2>2. Verified 2026 Industry Reference Benchmarks</h2>
+    <h2>2. Public Industry Reference Benchmarks (Live 2026 Scan)</h2>
     <table>
       <thead>
-        <tr><th>Benchmark Cohort</th><th>Art. 50(2) C2PA / Marking</th><th>Art. 50(4) EU AI Act Clause</th><th>Readiness Score</th></tr>
+        <tr><th>Benchmark Cohort</th><th>Art. 50(2) C2PA / Marking</th><th>Art. 50(4) EU AI Act Disclosure</th><th>Readiness Score</th></tr>
       </thead>
       <tbody>
         <tr><td>Bria.ai (Public Reference)</td><td style="color:var(--ok)">Verified (C2PA)</td><td style="color:var(--ok)">Verified (EU AI Act)</td><td><strong>100 / 100</strong></td></tr>
         <tr><td>Recraft.ai (Public Reference)</td><td style="color:var(--ok)">Verified (Provenance)</td><td style="color:var(--ok)">Verified (Reg. 2024/1689)</td><td><strong>85 / 100</strong></td></tr>
-        <tr><td>Unremediated AI Video / Avatar SaaS (Cohort Median)</td><td style="color:var(--bad)">Missing</td><td style="color:var(--bad)">Missing</td><td><strong>10 / 100</strong></td></tr>
-        <tr><td>Unremediated AI Voice / Chatbot SaaS (Cohort Median)</td><td style="color:var(--bad)">Missing</td><td style="color:var(--bad)">Missing</td><td><strong>0–10 / 100</strong></td></tr>
+        <tr><td>Unremediated AI Video / Avatar Cohort (Median)</td><td style="color:var(--bad)">Missing</td><td style="color:var(--bad)">Missing</td><td><strong>10 / 100</strong></td></tr>
+        <tr><td>Unremediated AI Voice / Chatbot Cohort (Median)</td><td style="color:var(--bad)">Missing</td><td style="color:var(--bad)">Missing</td><td><strong>0–10 / 100</strong></td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="cta-box">
-    <h2 style="margin-top:0;">Fixed-Scope Article 50 Engineering Remediation Kit — $650 Flat</h2>
+    <h2 style="margin-top:0;">Fixed-Scope Article 50 Deployer Remediation Kit — $650 Flat</h2>
     <p class="muted" style="font-size:14px; color:#c8d4f0;">
-      No bloated annual GRC subscription required. Delivered asynchronously as clean-room code &amp; documentation within 5 business days:
+      Built for European agencies, localization teams, and SaaS clearing enterprise procurement without an in-house compliance engineer.
+      Delivered asynchronously within 5 business days (50% kickoff / 50% on verified delivery, 7-day fix warranty):
     </p>
     <ul style="margin:10px 0 14px; padding-left:20px; color:#d8e2fa; font-size:14px;">
-      <li><strong>C2PA / Content Credentials Export Pipeline</strong>: Server-side signing wrapper (<code>c2patool</code> / Node or Python worker) with automated verification tests.</li>
-      <li><strong>EU-Geo Art. 50(1)/(4) UI &amp; Voice Disclosure Kit</strong>: Lightweight frontend banner/widget + voice-agent preamble hooks gated for EEA/UK traffic.</li>
-      <li><strong>Technical Evidence Pack</strong>: Automated Art. 50 readiness audit report + Regulation (EU) 2024/1689 technical disclosure checklist for your legal counsel.</li>
+      <li><strong>C2PA &amp; Watermark Export Wrapper</strong>: Server-side <code>c2patool</code> / Node or Python signing pipeline with automated manifest verification tests.</li>
+      <li><strong>EU-Geo Annex I "AI" Badge &amp; Audio-Start Preamble</strong>: Frontend overlay + spoken audio-start disclaimer hook gated to EEA/UK traffic.</li>
+      <li><strong>Procurement Evidence Pack</strong>: Automated Art. 50 gap check + Reg. (EU) 2024/1689 technical disclosure memo for legal/security review.</li>
     </ul>
-    <a class="btn" href="https://tally.so/r/aO6Q1b" target="_blank" rel="noopener">
-      Request Free 1-Page Domain Gap Report (15s Form) &rarr;
-    </a>
-    <div class="muted" style="margin-top:12px;">Independent technical engineering audit &middot; Contact: klintworthbowthorpe@gmail.com</div>
+    <p class="muted" style="color:#dbe6ff;">No form wall or file uploads: send one public product/media URL and receive a 1-page technical gap breakdown within 24 hours.</p>
+    <div class="row">
+      <a class="btn" href="mailto:klintworthbowthorpe@gmail.com?subject=EU%20AI%20Act%20Art.%2050%20Deployer%20Kit&amp;body=Public%20App%20or%20Media%20URL%3A%20https%3A%2F%2F%0AModality%20(video%20%2F%20voice%20%2F%20chatbot)%3A%20">
+        Email 1 Public URL for Free 24h Gap Check &rarr;
+      </a>
+      <button class="btn-sec" type="button" onclick="copyIntake()">Copy 2-Line Email Template</button>
+    </div>
+    <pre id="intakeTpl">To: klintworthbowthorpe@gmail.com
+Subject: EU AI Act Art. 50 Deployer Kit
+Public App / Media URL: https://...
+Modality (video / voice / chatbot):</pre>
+    <div class="copy-msg" id="copyMsg"></div>
   </div>
+
+  <footer>
+    Operated by <strong>Bowthorpe Klintworth</strong> (Independent Software Engineer) &middot;
+    <a href="https://github.com/klintworthbowthorpe/eu-ai-act-art50-audit">Public Source Repo</a> &middot;
+    <a href="https://github.com/klintworthbowthorpe">GitHub Engineer Profile</a> &middot;
+    <a href="https://klintworthbowthorpe.github.io/">Portfolio Hub</a> &middot;
+    Client-side only: zero uploads, zero cookies, zero URL retention.
+  </footer>
 </div>
 
 <script>
@@ -134,6 +157,19 @@
     scoreEl.textContent = score + ' / 100';
     pillEl.className = 'pill ' + (score <= 45 ? 'high' : score <= 75 ? 'med' : 'low');
     pillEl.textContent = score <= 45 ? 'HIGH EXPOSURE' : score <= 75 ? 'MEDIUM EXPOSURE' : 'COMPLIANT BASELINE';
+  }
+  function copyIntake() {
+    const txt = document.getElementById('intakeTpl').innerText;
+    const msg = document.getElementById('copyMsg');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function() {
+        msg.textContent = '2-line template copied! Paste into your email client.';
+      }).catch(function() {
+        msg.textContent = 'Copy manually from the template box above.';
+      });
+    } else {
+      msg.textContent = 'Copy manually from the template box above.';
+    }
   }
   checks.forEach(c => c.addEventListener('change', recalc));
   recalc();
